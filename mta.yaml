@@ -1,0 +1,41 @@
+ID: odatasample
+_schema-version: "3.2"
+version: 1.0.0
+
+modules:
+  - name: odatasample
+    type: html5
+    path: .
+    build-parameters:
+      builder: custom
+      commands:
+        - npm install
+        - npm run build
+      supported-platforms: []
+
+  - name: odatasample-deployer
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: html5-repo-host
+        parameters:
+          content-target: true
+    parameters:
+      no-route: true
+      memory: 128M
+      disk-quota: 256M
+    build-parameters:
+      build-result: dist
+      requires:
+        - name: odatasample
+          artifacts:
+            - dist/**
+          target-path: resources/
+
+resources:
+  - name: html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+

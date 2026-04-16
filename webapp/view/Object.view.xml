@@ -1,0 +1,19 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:form="sap.ui.layout.form" controllerName="com.sg.training.odatasample.controller.Object">
+<Page title="Details" showNavButton="true" navButtonPress="onNavBack">
+<content>
+<VBox class="sapUiSmallMargin">
+<ObjectHeader title="{Name}" number="{ID}"/>
+<form:SimpleForm editable="false">
+<Label text="ID"/>
+<Text text="{ID}"/>
+<Label text="Name"/>
+<Text text="{Name}"/>
+<Label text="Price"/>
+<Text text="{Price}"/>
+<Label text="Rating"/>
+<Text text="{Rating}"/>
+</form:SimpleForm>
+</VBox>
+</content>
+</Page>
+</mvc:View>

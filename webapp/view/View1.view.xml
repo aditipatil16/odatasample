@@ -1,0 +1,48 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+xmlns="sap.m"
+controllerName="com.sg.training.odatasample.controller.View1"
+displayBlock="true">
+
+
+<Page id="page" title="{i18n>title}">
+
+    <Table items="{/results}" 
+           mode="SingleSelectMaster" 
+           itemPress="onItemPress">
+
+        <columns>
+            <Column><Text text="ID"/></Column>
+            <Column><Text text="Name"/></Column>
+            <Column><Text text="Price"/></Column>
+            <Column><Text text="Rating"/></Column>
+            <Column><Text text=""/></Column>
+        </columns>
+
+        <items>
+            <ColumnListItem type="Navigation">
+                <cells>
+                    <Text text="{ID}"/>
+                    <Text text="{Name}"/>
+                    <Text text="{Price}"/>
+                    <Input value="{Rating}" editable="false"/>
+
+                    <HBox>
+                        <Button icon="sap-icon://edit" text="Edit" press="onEdit"/>
+                        <Button class="sapUiSmallMarginBeginEnd"
+                                type="Reject"
+                                icon="sap-icon://delete"
+                                text="Delete"
+                                press="onDelete"/>
+                        <Button icon="sap-icon://duplicate" text="Duplicate" press="onDuplicate"/>
+                    </HBox>
+
+                </cells>
+            </ColumnListItem>
+        </items>
+
+    </Table>
+
+</Page>
+
+
+</mvc:View>

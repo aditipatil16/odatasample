@@ -1,0 +1,11 @@
+<mvc:View
+    controllerName="com.sg.training.odatasample.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <App id="app">
+        <!-- Router will place pages here -->
+    </App>
+
+</mvc:View>
